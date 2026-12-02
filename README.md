@@ -1,0 +1,42 @@
+# 행특 도우미
+
+학생의 행동 특성을 카테고리별 키워드로 골라 클릭하면, 학교생활기록부 **'행동특성 및 종합의견'** 문장 초안을 만들어 주는 교사용 웹앱입니다.
+초안은 교사가 직접 다듬어 저장하고, 나이스에 붙여 넣어 사용합니다.
+
+- **배포 주소:** https://____.vercel.app
+- **AI 활용 기록:** [docs/ai-log.md](docs/ai-log.md)
+
+## 해결하려는 문제
+(학기말에 반 학생 수만큼 행특을 쓰며 겪는 어려움, 이 앱이 줄여 주는 부분을 2~3줄로)
+
+## 주요 기능
+1. 학생 관리: 반·번호·가명으로 학생 등록, 수정, 삭제
+2. 문장 생성: 키워드 클릭 → 문장 초안 생성 → 편집 → 저장 (글자수 300/500자 표시)
+3. 키워드 관리: 나만의 키워드와 문장 추가, 수정, 삭제
+
+## 화면
+| 로그인 | 학생 목록 | 행특 작성 | 키워드 관리 |
+|---|---|---|---|
+| (캡처) | (캡처) | (캡처) | (캡처) |
+
+## 사용 기술
+- 프런트엔드: Next.js (App Router), TypeScript, Tailwind CSS
+- 백엔드: Next.js API Routes, zod 입력 검증
+- 데이터베이스·인증: Supabase (PostgreSQL, Auth, RLS)
+- 배포: Vercel
+- AI 도구: Claude Code (CLAUDE.md, 스킬, 서브에이전트, 훅)
+
+## 실행 방법
+```bash
+git clone https://github.com/____/haengteuk-helper.git
+cd haengteuk-helper
+npm install
+cp .env.example .env.local   # Supabase URL과 anon(publishable) key 입력
+npm run dev                  # http://localhost:3000
+```
+DB 준비: Supabase SQL Editor에서 `supabase/schema.sql` → `supabase/seed.sql` 순서로 실행
+
+## 개인정보와 보안
+- 학생 실명은 저장하지 않습니다 (반·번호·가명만 저장).
+- 문장 생성은 서버에서 템플릿을 조합하며, 학생 정보를 외부 AI 서비스로 보내지 않습니다.
+- 모든 테이블에 RLS를 적용해 교사 본인의 데이터만 읽고 쓸 수 있습니다.
