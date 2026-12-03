@@ -33,6 +33,10 @@
 
 ## 3. 작업 일지 (날짜별, 짧게)
 26.12.02. 시작 키트는 Claude 채팅으로 만들었고, CLAUDE.md의 글자수 기본값을 400bytes로 고쳤다
+12/3 — Supabase 설정
+- 한 일: schema.sql, seed.sql 실행으로 테이블 5개·RLS 생성, 기본 키워드 19개 입력
+- 확인: Table Editor에서 Role을 anon으로 바꾸니 키워드 0줄 → RLS 동작 확인 (images/rls-anon.png)
+- 결정: 테스트 편의를 위해 Confirm email 끔
 ### 12/__ — (무엇을 했나)
 - 시킨 것(프롬프트 요지):
 - 결과:
