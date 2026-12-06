@@ -25,6 +25,9 @@ src/app/keywords/page.tsx            내 키워드 관리
 src/app/api/**/route.ts              모든 서버 로직 (아래 API 목록)
 src/lib/supabase/server.ts           서버용 Supabase 클라이언트 (쿠키 세션)
 src/lib/supabase/client.ts           브라우저용 클라이언트 (로그인에만 사용)
+src/lib/auth-errors.ts               Supabase Auth 오류 → 한국어 안내 문구
+src/proxy.ts                         세션 갱신 + 비로그인 시 /students·/keywords → /login (Next 16의 middleware)
+src/components/AppHeader.tsx         모든 화면 위쪽: 앱 이름 + 로그아웃 버튼
 src/lib/validation.ts                zod 스키마 모음
 src/lib/compose.ts                   문장 조합 로직 (순수 함수, 테스트 가능하게)
 supabase/schema.sql                  테이블 + RLS

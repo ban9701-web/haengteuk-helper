@@ -23,7 +23,7 @@
 - 프런트엔드: Next.js (App Router), TypeScript, Tailwind CSS
 - 백엔드: Next.js API Routes, zod 입력 검증
 - 데이터베이스·인증: Supabase (PostgreSQL, Auth, RLS)
-- 배포: Vercel
+- 배포: [Vercel](https://haengteuk-helper-two.vercel.app)
 - AI 도구: Claude Code (CLAUDE.md, 스킬, 서브에이전트, 훅)
 
 ## 실행 방법
