@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   useCallback,
@@ -14,6 +15,8 @@ type Student = {
   class_label: string;
   number: number;
   alias: string;
+  /** 저장한 행특 기록이 있는지. 추가·수정 API 응답에는 없으므로 화면에서 채운다. */
+  has_record: boolean;
 };
 
 type Form = { class_label: string; number: string; alias: string };
@@ -166,8 +169,12 @@ export default function StudentsPage() {
         setAddError(await readApiError(res, "학생을 추가하지 못했습니다."));
         return;
       }
-      const { student } = (await res.json()) as { student: Student };
-      setStudents((prev) => sortStudents([...prev, student]));
+      const { student } = (await res.json()) as {
+        student: Omit<Student, "has_record">;
+      };
+      setStudents((prev) =>
+        sortStudents([...prev, { ...student, has_record: false }]),
+      );
       refreshFromServer();
       // 같은 반 학생을 이어서 입력하기 쉽게: 반은 남기고 번호는 다음 번호로
       setForm({
@@ -208,9 +215,11 @@ export default function StudentsPage() {
         });
         return;
       }
-      const { student } = (await res.json()) as { student: Student };
+      const { student } = (await res.json()) as {
+        student: Omit<Student, "has_record">;
+      };
       setStudents((prev) =>
-        sortStudents(prev.map((s) => (s.id === id ? student : s))),
+        sortStudents(prev.map((s) => (s.id === id ? { ...s, ...student } : s))),
       );
       refreshFromServer();
       // 저장하는 동안 다른 학생을 수정하기 시작했다면 그 편집창은 닫지 않는다.
@@ -420,10 +429,24 @@ export default function StudentsPage() {
                           </div>
                         ) : (
                           <div className="flex items-center justify-between gap-3">
-                            <p className="min-w-0 truncate text-base text-zinc-900">
-                              <span className="font-medium">{s.number}번</span>{" "}
-                              {s.alias}
-                            </p>
+                            <Link
+                              href={`/students/${s.id}`}
+                              className="flex min-w-0 items-center gap-2 rounded-md py-1 text-base text-zinc-900 hover:underline"
+                            >
+                              <span className="truncate">
+                                <span className="font-medium">{s.number}번</span>{" "}
+                                {s.alias}
+                              </span>
+                              {s.has_record ? (
+                                <span className="shrink-0 rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800">
+                                  작성 완료
+                                </span>
+                              ) : (
+                                <span className="shrink-0 rounded-full bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-600">
+                                  미작성
+                                </span>
+                              )}
+                            </Link>
                             <div className="flex shrink-0 gap-2">
                               <button
                                 type="button"

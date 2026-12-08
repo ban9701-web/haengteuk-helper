@@ -21,6 +21,7 @@
 src/app/(auth)/login/page.tsx        로그인·회원가입
 src/app/students/page.tsx            학생 목록 + 추가
 src/app/students/[id]/page.tsx       키워드 선택 → 문장 생성 → 편집 → 저장
+src/app/students/[id]/loading.tsx    위 화면의 Suspense 경계(useParams) + 로딩 문구
 src/app/keywords/page.tsx            내 키워드 관리
 src/app/api/**/route.ts              모든 서버 로직 (아래 API 목록)
 src/lib/supabase/server.ts           서버용 Supabase 클라이언트 (쿠키 세션)
@@ -30,8 +31,10 @@ src/proxy.ts                         세션 갱신 + 비로그인 시 /students�
 src/components/AppHeader.tsx         모든 화면 위쪽: 앱 이름 + 로그아웃 버튼
 src/lib/validation.ts                zod 스키마 모음
 src/lib/compose.ts                   문장 조합 로직 (순수 함수, 테스트 가능하게)
+src/lib/compose.test.mjs             compose.ts 테스트 (npm test, Node 내장 테스트 러너)
 supabase/schema.sql                  테이블 + RLS
 supabase/seed.sql                    기본 카테고리·키워드
+supabase/migration-records-feature.sql  기존 DB에 행특 작성 기능용 변경 적용 (1회 실행)
 ```
 
 ## API 목록 (화면은 반드시 이 API를 fetch로 호출한다)
@@ -39,7 +42,7 @@ supabase/seed.sql                    기본 카테고리·키워드
 |---|---|
 | GET /api/categories | 카테고리 + 키워드 목록 (기본 + 내 것) |
 | POST /api/keywords, PATCH·DELETE /api/keywords/[id] | 내 키워드 추가·수정·삭제 |
-| GET·POST /api/students, PATCH·DELETE /api/students/[id] | 학생 CRUD |
+| GET·POST /api/students, GET·PATCH·DELETE /api/students/[id] | 학생 CRUD (목록에 작성 여부 has_record 포함) |
 | POST /api/compose | 키워드 id 배열 → 문장 초안 생성 (DB 저장 안 함) |
 | GET·POST /api/records, PATCH·DELETE /api/records/[id] | 작성한 행특 저장·조회·수정·삭제 |
 
@@ -73,7 +76,7 @@ supabase/seed.sql                    기본 카테고리·키워드
 
 ### 글자수
 - 글자수는 공백 포함 문자 수(`[...text].length`)로 센다.
-- 제한값은 학생부 기준에 맞춰 300 또는 500 중 교사가 고른다(기본 400). 초과하면 저장은 허용하되 빨간색으로 경고한다.
+- 제한값은 학생부 기준에 맞춰 300 또는 500 중 교사가 고른다(기본 500). 초과하면 저장은 허용하되 빨간색으로 경고한다.
 
 ### 커밋 메시지
 - 형식: `종류: 한 일` (한국어). 종류는 feat, fix, refactor, style, docs, chore, db

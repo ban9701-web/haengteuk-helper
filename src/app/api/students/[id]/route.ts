@@ -13,6 +13,37 @@ function jsonError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
 }
 
+/** 학생 한 명 (행특 작성 화면 위쪽에 표시) */
+export async function GET(
+  _request: NextRequest,
+  ctx: RouteContext<"/api/students/[id]">,
+) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return jsonError("로그인이 필요합니다.", 401);
+
+  const { id } = await ctx.params;
+  if (!idSchema.safeParse(id).success) return jsonError(NOT_FOUND, 404);
+
+  const { data, error } = await supabase
+    .from("students")
+    .select(STUDENT_COLUMNS)
+    .eq("id", id)
+    .eq("owner_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    return jsonError(
+      "학생 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.",
+      500,
+    );
+  }
+  if (!data) return jsonError(NOT_FOUND, 404);
+  return NextResponse.json({ student: data });
+}
+
 /** 학생 수정 (반·번호·가명 중 바꿀 것만) */
 export async function PATCH(
   request: NextRequest,

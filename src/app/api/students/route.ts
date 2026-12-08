@@ -8,7 +8,16 @@ function jsonError(message: string, status: number) {
   return NextResponse.json({ error: message }, { status });
 }
 
-/** 내 학생 목록 (반 → 번호 순) */
+type StudentRow = {
+  id: string;
+  class_label: string;
+  number: number;
+  alias: string;
+  created_at: string;
+  records: { count: number }[] | null;
+};
+
+/** 내 학생 목록 (반 → 번호 순). has_record: 저장한 행특 기록이 1개 이상인지 */
 export async function GET() {
   const supabase = await createClient();
   const {
@@ -18,10 +27,11 @@ export async function GET() {
 
   const { data, error } = await supabase
     .from("students")
-    .select(STUDENT_COLUMNS)
+    .select(`${STUDENT_COLUMNS}, records(count)`)
     .eq("owner_id", user.id)
     .order("class_label", { ascending: true })
-    .order("number", { ascending: true });
+    .order("number", { ascending: true })
+    .overrideTypes<StudentRow[], { merge: false }>();
 
   if (error) {
     return jsonError(
@@ -29,7 +39,11 @@ export async function GET() {
       500,
     );
   }
-  return NextResponse.json({ students: data });
+  const students = data.map(({ records, ...s }) => ({
+    ...s,
+    has_record: (records?.[0]?.count ?? 0) > 0,
+  }));
+  return NextResponse.json({ students });
 }
 
 /** 학생 추가 */

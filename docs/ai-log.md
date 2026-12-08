@@ -37,19 +37,10 @@
 - 한 일: schema.sql, seed.sql 실행으로 테이블 5개·RLS 생성, 기본 키워드 19개 입력
 - 확인: Table Editor에서 Role을 anon으로 바꾸니 키워드 0줄 → RLS 동작 확인 (images/rls-anon.png)
 - 결정: 테스트 편의를 위해 Confirm email 끔
-12/6 — Supabase 연결과 로그인
-- 시킨 것: @supabase/ssr로 server/client 클라이언트, 비로그인 리다이렉트, 로그인·회원가입 화면, 헤더 로그아웃 (코드 전에 계획 먼저 받음)
-- 결과: Next.js 16에서는 middleware.ts가 proxy.ts로 이름이 바뀌어 src/proxy.ts로 만듦 (AI가 node_modules/next/dist/docs 확인 후 반영)
-- 결정: proxy.ts, components/, lib/auth-errors.ts를 CLAUDE.md 폴더 구조에 추가. 헤더에 학생·키워드 링크는 요청 범위 밖이라 넣지 않음
-- 커밋:
-12/6 — 학생 관리 (API + /students 화면)
-- 시킨 것: 처음엔 "학생 관리 진행해줘"만 말함 → AI가 계획 없이 코드부터 작성. 중간에 끊고 요구사항과 "계획 먼저"를 다시 요청
-- AI 결과와 요청의 차이: 중복 안내 문구가 다름("같은 반에 같은 번호의 학생이 이미 있습니다." → "이미 등록된 번호입니다."), 목록이 반별로 묶이지 않고 한 줄 목록이었음
-- 내가 판단한 것: 이미 만든 코드를 버리지 않고 두 가지만 고치게 함. 요청에 없던 '추가 후 번호 +1'은 연속 입력에 편해서 남김
-- 막힌 일: React 린트(set-state-in-effect)가 useEffect 안 setState를 잡음 → effect 안에서 fetch().then()으로 반영하고 다시 시도는 reloadKey로 처리
-- reviewer 지적(낮음 4건) 반영: API 쿼리에 owner_id 조건 추가(RLS와 이중 방어), 동시 저장·삭제 시 '처리 중' 상태가 서로 풀리던 문제(Set으로 관리), 화면·DB 정렬 차이(추가·수정 후 서버 목록 다시 불러옴), 로그인 만료 시 /login으로 이동
-- 재검토에서 위 수정이 만든 새 문제 2건 발견 → 고침: 다시 불러오기가 실패하면 저장은 됐는데 목록이 오류 화면으로 바뀜(조용한 갱신은 실패해도 목록 유지), 늦게 온 응답이 삭제한 학생을 되살릴 수 있음(삭제 후에도 다시 불러옴), A 저장이 끝나면 B 편집창이 닫힘
-- 커밋:
+12/6
+docs/ai-log.md 작업 일지에 "12/6 Vercel 최초 배포"
+12/6 로그인 계획 단계에서 Claude Code가 Next 16의 middleware → proxy 변경을 찾아 반영함. 폴더 구조 밖 파일 3개는 내가 승인하고 CLAUDE.md에 추가하도록 지시함.
+12/8 Date.now() 오류: Next 16 Cache Components 때문에 머리말의 로그인 확인이 미리 렌더링되며 생긴 문제. AI가 공식 문서를 찾아 원인을 설명했고, 두 가지 해결책 중 로그아웃 후 버튼이 남는 위험이 있는 캐시 방식은 빼고 connection() 방식으로 고침.
 ### 12/__ — (무엇을 했나)
 - 시킨 것(프롬프트 요지):
 - 결과:
@@ -78,3 +69,9 @@
 - 도움이 된 점:
 - 도움이 안 된 점:
 - 다음에 달리 할 점:
+
+---
+12/8 행특 작성 기능(문장 생성·기록 저장·작성 화면) — Claude Code 기록
+- 막힌 일: `next build`가 `/students/[id]`에서 실패. cacheComponents 켜진 상태에서 `useParams()`는 Suspense 경계가 필요함 → `students/[id]/loading.tsx` 추가로 해결.
+- 계획 단계에서 발견: keywords에 sort_order 없음, CLAUDE.md "기본 400"이 DB 제약(300/500)과 모순 → 승인 받아 sort_order 추가, 기본 500으로 통일.
+- reviewer 지적으로 고친 것: 저장·수정의 다단계 쓰기 실패 처리(되돌리기 결과 확인, 부분 성공 안내), record_keywords RLS에 '볼 수 있는 키워드만' 조건 추가, DB에 ○○ 금지 check 추가, 본문이 객체가 아닐 때 영어 오류 문구 노출 수정.

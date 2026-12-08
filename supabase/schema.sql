@@ -18,6 +18,7 @@ create table public.keywords (
   category_id  uuid not null references public.categories(id) on delete cascade,
   owner_id     uuid references auth.users(id) on delete cascade,
   label        text not null check (char_length(label) between 1 and 20),
+  sort_order   int  not null default 0,                                         -- 카테고리 안에서의 표시 순서
   sentences    text[] not null check (array_length(sentences, 1) between 1 and 5),
   created_at   timestamptz not null default now()
 );
@@ -38,8 +39,9 @@ create table public.records (
   id          uuid primary key default gen_random_uuid(),
   owner_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
   student_id  uuid not null references public.students(id) on delete cascade,
-  content     text not null check (char_length(content) between 1 and 1000),
-  char_limit  int  not null default 300 check (char_limit in (300, 500)),
+  content     text not null check (char_length(content) between 1 and 1000)
+                    check (position('○○' in content) = 0),                       -- ○○ 자리표시가 남으면 저장 거절
+  char_limit  int  not null default 500 check (char_limit in (300, 500)),
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
@@ -51,7 +53,7 @@ create table public.record_keywords (
   primary key (record_id, keyword_id)
 );
 
-create index on public.keywords (category_id);
+create index on public.keywords (category_id, sort_order);
 create index on public.students (owner_id);
 create index on public.records (student_id);
 create index on public.record_keywords (keyword_id);
@@ -119,14 +121,21 @@ create policy "기록: 내 기록만" on public.records
     )
   );
 
--- record_keywords: 부모 기록의 주인만
+-- record_keywords: 부모 기록의 주인만, 연결할 키워드는 볼 수 있는 것(기본 + 내 것)만
 create policy "기록-키워드: 내 기록에 연결된 것만" on public.record_keywords
   for all to authenticated
   using (exists (
     select 1 from public.records r
     where r.id = record_id and r.owner_id = (select auth.uid())
   ))
-  with check (exists (
-    select 1 from public.records r
-    where r.id = record_id and r.owner_id = (select auth.uid())
-  ));
+  with check (
+    exists (
+      select 1 from public.records r
+      where r.id = record_id and r.owner_id = (select auth.uid())
+    )
+    and exists (
+      select 1 from public.keywords k
+      where k.id = keyword_id
+        and (k.owner_id is null or k.owner_id = (select auth.uid()))
+    )
+  );
