@@ -139,3 +139,16 @@ create policy "기록-키워드: 내 기록에 연결된 것만" on public.recor
         and (k.owner_id is null or k.owner_id = (select auth.uid()))
     )
   );
+
+-- =====================================================================
+-- 테이블 권한 (12/6 Supabase SQL Editor에서 직접 실행한 내용을 기록)
+-- RLS 정책은 "어떤 행"을 읽고 쓸 수 있는지만 정한다. 그 전에 authenticated 역할이
+-- 스키마와 테이블 자체에 접근할 권한(grant)이 있어야 정책까지 도달한다.
+-- 권한이 없으면 로그인한 교사도 "permission denied" 오류를 받는다.
+-- 이 블록은 anon(비로그인)에 권한을 주지 않는다. 위 정책이 모두 `to authenticated`라
+-- anon에 맞는 정책이 없으므로 RLS가 모든 행을 막는다.
+-- 'on all tables'는 실행 시점에 있는 테이블에만 적용된다. 새 테이블을 만들면
+-- 같은 SQL에서 RLS·정책과 함께 grant도 추가한다.
+-- =====================================================================
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
