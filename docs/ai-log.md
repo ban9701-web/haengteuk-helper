@@ -41,6 +41,10 @@
 docs/ai-log.md 작업 일지에 "12/6 Vercel 최초 배포"
 12/6 로그인 계획 단계에서 Claude Code가 Next 16의 middleware → proxy 변경을 찾아 반영함. 폴더 구조 밖 파일 3개는 내가 승인하고 CLAUDE.md에 추가하도록 지시함.
 12/8 Date.now() 오류: Next 16 Cache Components 때문에 머리말의 로그인 확인이 미리 렌더링되며 생긴 문제. AI가 공식 문서를 찾아 원인을 설명했고, 두 가지 해결책 중 로그아웃 후 버튼이 남는 위험이 있는 캐시 방식은 빼고 connection() 방식으로 고침.
+12/8 — 스킬 사용
+- /trait-sentences 배려·협력 공감, 나눔 → 문장 템플릿과 seed SQL 생성
+- 내가 고친 것: ('교실의'->'학교의'로 변경)
+- Supabase SQL Editor에서 실행, 행특 작성 화면에 새 키워드가 나오는지 확인
 ### 12/__ — (무엇을 했나)
 - 시킨 것(프롬프트 요지):
 - 결과:
