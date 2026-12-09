@@ -7,7 +7,7 @@
 - **AI 활용 기록:** [docs/ai-log.md](docs/ai-log.md)
 
 ## 해결하려는 문제
-(학기말에 반 학생 수만큼 행특을 쓰며 겪는 어려움, 이 앱이 줄여 주는 부분을 2~3줄로)
+아이들을 1년동안 가르치면 어떤 부분에 재능과 잠재력을 가지고 있는지는 확인하기 쉽다. 하지만 그 부분을 글로 작성하는데 있어 어려움이 있다. 이를 키워드화 시켜 카테고리에서 골라 작성한다면 좋겠다는 생각이 들었다.
 
 ## 주요 기능
 1. **학생 관리:** 반·번호·가명(또는 이니셜)으로 학생 등록, 수정, 삭제. 목록에서 행특 작성 여부 표시
@@ -19,9 +19,9 @@
 3. **키워드 관리:** 준비 중. 현재는 기본 키워드만 사용할 수 있고, 나만의 키워드·문장 추가·수정·삭제 화면은 아직 만들지 않았습니다.
 
 ## 화면
-| 로그인 | 학생 목록 | 행특 작성 | 키워드 관리 |
-|---|---|---|---|
-| (캡처) | (캡처) | (캡처) | (캡처) |
+| 로그인 | 학생 목록 | 행특 작성 |
+|---|---|---|
+| ![로그인](docs/images/login.png) | ![학생관리](docs/images/students.png) | ![행특 작성](docs/images/compose.png) |
 
 ## 사용 기술
 - 프런트엔드: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4
@@ -33,7 +33,7 @@
 
 ## 실행 방법
 ```bash
-git clone https://github.com/____/haengteuk-helper.git
+git clone https://github.com/ban9701-web/haengteuk-helper.git
 cd haengteuk-helper
 npm install
 cp .env.example .env.local   # Supabase URL과 anon(publishable) key 입력

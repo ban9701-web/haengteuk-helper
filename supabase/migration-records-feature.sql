@@ -33,6 +33,8 @@ alter table public.records alter column char_limit set default 500;
 
 -- ○○ 자리표시가 남은 내용은 DB에서도 거절한다. (API의 zod 검증과 이중 방어)
 alter table public.records
+  drop constraint if exists records_content_no_placeholder;
+alter table public.records
   add constraint records_content_no_placeholder
   check (position('○○' in content) = 0);
 

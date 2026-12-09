@@ -187,7 +187,8 @@ export default function StudentRecordPage() {
   const [composeError, setComposeError] = useState<string | null>(null);
 
   const dirty = text.trim() !== "" && text !== baseline;
-  const charCount = countChars(text);
+  // 서버(zod)는 앞뒤 공백을 지운 뒤 글자수를 세므로 화면도 같은 기준으로 센다.
+  const charCount = countChars(text.trim());
   const overLimit = charCount > charLimit;
   const tooLong = charCount > MAX_CONTENT_CHARS;
   const placeholderLeft = hasPlaceholder(text);
@@ -284,6 +285,8 @@ export default function StudentRecordPage() {
               body: JSON.stringify({ ...payload, student_id: studentId }),
             });
       if (!res.ok) {
+        // 500은 여러 단계 쓰기 중 일부만 반영됐을 수 있으므로 목록을 서버 기준으로 다시 불러온다.
+        if (res.status >= 500) setRecordsKey((k) => k + 1);
         setSaveResult({
           ok: false,
           message: await readApiError(res, "저장하지 못했습니다."),

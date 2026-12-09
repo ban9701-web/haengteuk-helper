@@ -204,3 +204,28 @@
 > git push
 > </pasted_content id="5d79">
 
+### 2026. 12. 8. 16시 27분 19초
+> <pasted_content id="2a6c">
+> 아래를 처리해줘.
+> 1) 아까 리뷰어가 지적한 3건(저장 500 시 기록 목록 다시 불러오기, migration-records-feature.sql 앞에 drop constraint if exists 추가, 화면 글자수 계산을 서버처럼 trim 기준으로 맞추기)을 반영하고 lint·build 확인해줘.
+> 2) docs/ai-log.md 5번 끝의 괄호 안내 문구를 "schema.sql에도 GRANT 두 줄을 반영함."으로 바꾸고, 3번의 images/rls-anon.png 링크를 실제 파일 docs-images-rls-policies.png로 고쳐줘.
+> 3) README.md 실행 방법의 github.com/____/ 를 ban9701-web 으로 바꾸고, 화면 표에서 '키워드 관리' 칸은 빼줘. '해결하려는 문제'와 캡처 칸은 건드리지 마.
+> </pasted_content id="2a6c">
+
+### 2026. 12. 8. 16시 27분 59초
+> <task-notification>
+> <task-id>bf38r2n2v</task-id>
+> <tool-use-id>toolu_01CQjodPPsQHq47ri4w11keC</tool-use-id>
+> <output-file>C:\Users\ban97\AppData\Local\Temp\claude\3bb34570d66ca382\d282889c-00d1-44e5-b577-b6240f385102\tasks\bf38r2n2v.output</output-file>
+> <status>killed</status>
+> <summary>Background command "Start Next.js dev server" was stopped because the system is running low on memory</summary>
+> <note>This is not a failure of the command. Claude Code stopped it because the system was critically low on memory while the session was idle, which says nothing about the command or its own memory use,  …(이하 생략)
+
+### 2026. 12. 9. 15시 0분 12초
+> <pasted_content id="5462">
+> 아래를 처리해줘.
+> 1) 어제 리뷰어가 지적한 3건(저장 500 시 기록 목록 다시 불러오기, migration-records-feature.sql 앞에 drop constraint if exists 추가, 화면 글자수 계산을 서버처럼 trim 기준으로 맞추기)을 반영하고 lint·build 확인해줘.
+> 2) docs/ai-log.md 5번 끝의 괄호 안내 문구를 "schema.sql에도 GRANT 두 줄을 반영함."으로 바꾸고, 3번의 images/rls-anon.png 링크를 실제 파일 docs-images-rls-policies.png로 고쳐줘.
+> 3) README.md 실행 방법의 github.com/____/ 를 ban9701-web 으로 바꾸고, 화면 표에서 '키워드 관리' 칸은 빼줘. '해결하려는 문제'와 캡처 칸은 건드리지 마.
+> </pasted_content id="5462">
+
